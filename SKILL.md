@@ -130,3 +130,10 @@ When the app has Leave App Firebase auth and a local users table:
 --color-border: #e2e8f0
 --color-destructive: #dc2626
 ```
+
+## Typography
+
+- **Fira Sans** 400/500/600 for UI; **Fira Code** 400/500/600 for codes/version
+- Body 15px / 1.4; titles 2rem / 600 / -0.03em
+- Sheet bottom padding **5.5rem** so content clears the fixed release bar
+- Full visual contract: `DESIGN.md` (HARUI) in this repo

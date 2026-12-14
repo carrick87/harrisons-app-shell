@@ -25,8 +25,8 @@
   --card: var(--color-card);
   --accent: var(--color-accent);
   --error: var(--color-destructive);
-  --font-sans: "Segoe UI", system-ui, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
+  --font-sans: "Fira Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
   --sidebar-width: 10.5rem;
   color-scheme: light;
 }
@@ -189,8 +189,9 @@ select {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 1.25rem 1.5rem 4.5rem;
+  padding: 1.4rem 1.5rem 5.5rem;
   background: var(--color-background);
+  gap: 1.1rem;
 }
 
 .sheet-panel {

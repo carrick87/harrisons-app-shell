@@ -9,6 +9,7 @@ Matches the light “ledger” look used by Sales Order View Middleware: thumb n
 | Path | Purpose |
 |------|---------|
 | `SKILL.md` | Cursor skill instructions |
+| `DESIGN.md` | HARUI visual contract (from Sales Order middleware) |
 | `assets/harrisons-mark.png` | Brand mark for `public/` |
 | `templates/globals.css` | CSS tokens + `.book` / `.thumb` / `.cover` / `.release` |
 | `templates/ReleaseFooter.tsx` | Footer component |
