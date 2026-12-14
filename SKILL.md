@@ -2,10 +2,11 @@
 name: harrisons-app-shell
 description: >-
   Applies the Harrisons Sabah standard internal-app shell: light ledger theme,
-  thumb nav, brand mark, release footer (copyright + release notes), and optional
-  Leave App auth user management. Use when building or restyling a Harrisons
-  Vite/React or Next.js internal app, CreditCheck, Sales Order middleware,
-  RoomFlow-style admin UI, or when the user asks for Harrisons branding/footer.
+  thumb nav, brand mark, spinning page-loading overlay, release footer
+  (copyright + release notes), and optional Leave App auth user management. Use
+  when building or restyling a Harrisons Vite/React or Next.js internal app,
+  CreditCheck, Sales Order middleware, RoomFlow-style admin UI, or when the user
+  asks for Harrisons branding/footer.
 ---
 
 # Harrisons App Shell
@@ -19,6 +20,7 @@ Make a Harrisons internal web app match the **Sales Order View Middleware** look
 - **Harrisons** mark + product name in the rail
 - Fixed **footer**: `© Harrisons Sabah Sdn Bhd YYYY` · Release notes dialog · `vX.Y.Z`
 - Login **cover** page with brand mark and company name as hero
+- **Page loading**: faded full-screen overlay + spinning brand mark (centered)
 - Optional **Users** admin (RoomFlow-style) when Leave App auth + app_users table exist
 
 Reference implementations:
@@ -26,6 +28,7 @@ Reference implementations:
 - Theme/footer: `web.HSSB.SalesOrderViewMiddleware`
 - Applied example: `web.HSSB.DMSOrdersCreditCheck`
 - Users admin pattern: `web.HSSB.RoomFlow` (system_admin → `super_admin`)
+- Page loading overlay: `web.HSSB.VendorClaims` (`PageLoading`)
 
 ## Do / don't
 
@@ -34,6 +37,7 @@ Reference implementations:
 | Use CSS variables from `templates/globals.css` | Invent a dark purple dashboard theme |
 | Put copyright + release notes in a shared footer | Hide version only in package.json |
 | Keep brand mark + “Harrisons Sabah Sdn Bhd” on login | Use generic Inter/Roboto hero with no brand |
+| Use `PageLoading` for page-level loads (not tiny inline busy text) | Plain “Loading…” paragraphs for full-page waits |
 | Gate Users page to super admin | Let every employee change roles |
 | Vendor private Leave App auth client for Vercel | Depend on private GitHub via SSH on Vercel |
 
@@ -41,14 +45,15 @@ Reference implementations:
 
 ```
 - [ ] 1. Copy assets/harrisons-mark.png → public/harrisons-mark.png
-- [ ] 2. Merge templates/globals.css tokens + .book/.thumb/.cover/.release rules
+- [ ] 2. Merge templates/globals.css tokens + .book/.thumb/.cover/.release + .page-loading rules
 - [ ] 3. Add lib/release.ts (CHANGELOG array, newest first) synced to package version
 - [ ] 4. Add ReleaseFooter component; render in shell + login cover
-- [ ] 5. Restyle AppShell to thumb nav (codes + labels) + colophon sign-out
-- [ ] 6. Restyle login as .cover with brand mark + company H1
-- [ ] 7. (Optional) Users page + GET/PATCH /api/users for super_admin
-- [ ] 8. SPA rewrites for /login, /users, /admin on Vercel if applicable
-- [ ] 9. npm run build
+- [ ] 5. Add PageLoading component; use for auth/masters/list/detail page waits
+- [ ] 6. Restyle AppShell to thumb nav (codes + labels) + colophon sign-out
+- [ ] 7. Restyle login as .cover with brand mark + company H1
+- [ ] 8. (Optional) Users page + GET/PATCH /api/users for super_admin
+- [ ] 9. SPA rewrites for /login, /users, /admin on Vercel if applicable
+- [ ] 10. npm run build
 ```
 
 ## Install this skill
@@ -107,6 +112,22 @@ export const CHANGELOG: Release[] = [ /* newest first */ ];
 - Copyright: `© Harrisons Sabah Sdn Bhd <year>`
 - Control: button **Release notes** opens `<dialog>` listing `CHANGELOG`
 - Version: mono `v{CHANGELOG[0].version}`
+
+## Page loading (required for page-level waits)
+
+Use `templates/PageLoading.tsx` + `.page-loading*` rules from `globals.css`:
+
+- Full-viewport faded backdrop (`color-mix` on `--color-background` + light blur)
+- Centered spinning `/harrisons-mark.png` (or app brand icon via `markSrc`)
+- Optional label under the mark (`Loading claim…`, etc.)
+- Wire into auth bootstrap, masters/setup gates, list/detail first fetch — not every button busy state
+- Honor `prefers-reduced-motion` (pulse instead of spin)
+
+```tsx
+import { PageLoading } from '@/components/PageLoading'
+
+if (loading) return <PageLoading label="Loading…" />
+```
 
 ## Users page (optional)
 

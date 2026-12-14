@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
+import { PageLoading } from "@/components/PageLoading";
 import { useAuth } from "@/lib/auth/AuthContext";
 import {
   isAppRole,
@@ -159,9 +160,8 @@ export default function UsersPage() {
         </p>
       ) : null}
 
-      {loading ? (
-        <p className="note">Loading users…</p>
-      ) : (
+      {loading ? <PageLoading label="Loading users…" /> : null}
+      {!loading ? (
         <div className="users-table-wrap">
           <table className="users-table">
             <thead>
@@ -235,7 +235,7 @@ export default function UsersPage() {
             </tbody>
           </table>
         </div>
-      )}
+      ) : null}
     </section>
   );
 }

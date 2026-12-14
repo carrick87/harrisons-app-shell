@@ -98,6 +98,7 @@ The branch list, item and sales group switch, filters, order lines, people assig
 - 4px radius on controls, fields, banners, and dialogs
 - Square table cells, sticky heads, and a 2px blue rule under the head
 - A fixed release bar: copyright on the left, version on the right
+- Page waits use a faded full-screen overlay with a spinning brand mark
 - One shadow, on a dialog only
 
 ## Colors
@@ -163,6 +164,7 @@ Motion is color, opacity, and transform only, under 200ms. It is removed when `p
 - **Do** keep the current nav item on that fill with white text.
 - **Do** keep a wide table in a horizontal scroller.
 - **Do** pair red with the words in an error, or with Delete.
+- **Do** use the spinning brand-mark overlay for page-level loads.
 
 ### Don't:
 
@@ -172,3 +174,4 @@ Motion is color, opacity, and transform only, under 200ms. It is removed when `p
 - **Don't** restack table rows into cards.
 - **Don't** add a shadow on a working screen.
 - **Don't** use emoji as controls.
+- **Don't** leave full-page waits as plain “Loading…” text.
